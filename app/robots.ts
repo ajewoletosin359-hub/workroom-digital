@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
+import { baseUrl } from "@/data/url";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [{ userAgent: "*", allow: "/" }],
-    sitemap: `${process.env.NEXT_PUBLIC_SITE_URL || "https://workroom-digital.pages.dev"}/sitemap.xml`,
+    sitemap: `${baseUrl}/sitemap.xml`,
   };
 }

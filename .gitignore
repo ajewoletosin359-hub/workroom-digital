@@ -19,3 +19,7 @@ build*.log
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Cloudflare credentials (never commit)
+.env.cloudflare
+.wrangler/

@@ -1,66 +1,46 @@
+// One core service — AI Automation — delivered three ways.
 export type Service = {
-  index: string;
-  id: string;
+  id: "agents" | "automation" | "webapp";
   title: string;
-  outcome: string;
-  description: string;
-  capabilities: string[];
-  cta: { label: string; href: string };
+  summary: string;
+  points: string[];
 };
 
 export const services: Service[] = [
   {
-    index: "01",
+    id: "agents",
+    title: "AI Agents",
+    summary:
+      "Assistants that read, decide and act: qualifying leads, screening deals, answering enquiries and drafting replies, with a human in the loop where it matters.",
+    points: [
+      "Lead qualification & outreach",
+      "Inbox & enquiry handling",
+      "Research & analysis agents",
+      "Monitoring & alerting",
+    ],
+  },
+  {
     id: "automation",
-    title: "AI Automation",
-    outcome: "Less manual effort on repetitive work.",
-    description:
-      "Turn repetitive business tasks into connected workflows that run with less manual effort.",
-    capabilities: [
-      "Workflow automation",
-      "AI-assisted processes",
-      "Lead workflows",
-      "Data collection",
-      "CRM workflows",
+    title: "Workflow Automation",
+    summary:
+      "Connect the tools you already use so data moves on its own: forms, sheets, CRMs, email, Slack and Telegram, wired into one reliable flow.",
+    points: [
+      "n8n, Make & Zapier workflows",
+      "CRM & spreadsheet sync",
       "API integrations",
-      "Notifications",
-      "Follow-ups",
+      "Notifications & follow-ups",
     ],
-    cta: { label: "Automate a process", href: "#contact" },
   },
   {
-    index: "02",
-    id: "video",
-    title: "AI Video",
-    outcome: "Video content without manual production every time.",
-    description:
-      "Create useful, engaging video content without making every piece of content a completely manual production.",
-    capabilities: [
-      "AI-assisted video",
-      "Short-form content",
-      "Social content",
-      "Promotional videos",
-      "Content repurposing",
-      "Video workflows",
+    id: "webapp",
+    title: "Web App Development",
+    summary:
+      "Custom dashboards, portals and internal tools built around your automations, so your team has one clean place to see and control the work.",
+    points: [
+      "Internal tools & dashboards",
+      "Client portals",
+      "AI-powered features",
+      "Next.js & React builds",
     ],
-    cta: { label: "Discuss a video project", href: "#contact" },
-  },
-  {
-    index: "03",
-    id: "seo",
-    title: "SEO Optimization",
-    outcome: "Foundations that help you get discovered.",
-    description:
-      "Improve the technical, content and search foundations that help small businesses become easier to discover online.",
-    capabilities: [
-      "Technical SEO",
-      "On-page optimization",
-      "Keyword research",
-      "Content optimization",
-      "SEO audits",
-      "Search Console analysis",
-      "Internal linking",
-    ],
-    cta: { label: "Improve my visibility", href: "#contact" },
   },
 ];

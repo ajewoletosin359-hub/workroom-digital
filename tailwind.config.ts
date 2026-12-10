@@ -9,28 +9,37 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#181D23",
-        deep: "#11161C",
-        surface: "#242A31",
-        surfacelight: "#2B3138",
-        border: "#3A4148",
-        primary: "#F1F1EF",
-        secondary: "#B5B7B8",
-        muted: "#92989E",
-        accent: "#D6D4CE",
-        success: "#7FAE8B",
+        // Light, editorial base with a deep indigo voice.
+        ink: "#16195C", // headings
+        body: "#3D4066", // paragraph text
+        muted: "#6B6F8E",
+        line: "#E4E5F0",
+        paper: "#FFFFFF",
+        mist: "#F6F6FB", // soft section background
+        brand: {
+          DEFAULT: "#4B22D6", // primary violet
+          deep: "#2A0E8F",
+          night: "#120A44",
+          blue: "#2E5BFF",
+          soft: "#EEEAFE", // pill background
+        },
+        go: {
+          DEFAULT: "#12C98B", // action green (matches logo)
+          dark: "#0EA568",
+        },
       },
       fontFamily: {
-        display: ["var(--font-display)", "sans-serif"],
-        sans: ["var(--font-sans)", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       maxWidth: {
-        container: "1280px",
+        container: "1200px",
       },
       borderRadius: {
-        btn: "8px",
-        card: "12px",
-        media: "14px",
+        card: "6px",
+      },
+      boxShadow: {
+        card: "0 1px 2px rgba(22,25,92,0.06), 0 8px 24px -12px rgba(22,25,92,0.18)",
+        lift: "0 18px 40px -18px rgba(42,14,143,0.35)",
       },
     },
   },

@@ -1,34 +1,23 @@
-import Reveal from "./Reveal";
 import { processSteps } from "@/data/content";
+import Reveal from "./Reveal";
 
 export default function Process() {
   return (
-    <section aria-labelledby="process-heading" className="bg-deep">
-      <div className="container-editorial py-20 md:py-32">
-        <Reveal>
-          <p className="eyebrow">How I work</p>
-          <h2
-            id="process-heading"
-            className="mt-4 max-w-2xl font-display text-4xl uppercase leading-[0.95] tracking-tight text-primary md:text-6xl"
-          >
-            Simple process, senior judgment
+    <section id="process" aria-labelledby="process-heading" className="scroll-mt-20 bg-white">
+      <div className="container-site py-20 md:py-24">
+        <div className="border-b border-line pb-6">
+          <h2 id="process-heading" className="text-[clamp(1.6rem,3vw,2.1rem)] font-bold text-ink">
+            How a project runs
           </h2>
-        </Reveal>
+        </div>
 
-        {/* Open horizontal rule-columns on desktop, stacked timeline on mobile.
-            No box, no per-cell entrance choreography — the content is the design. */}
-        <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-          {processSteps.map((s) => (
-            <li key={s.index} className="border-t border-white/15 pt-6">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-muted">{s.index}</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-accent/70" aria-hidden="true" />
-              </div>
-              <h3 className="mt-4 font-display text-2xl uppercase tracking-tight text-primary">
-                {s.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-secondary">{s.text}</p>
-            </li>
+        <ol className="mt-10 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+          {processSteps.map((s, i) => (
+            <Reveal as="li" key={s.title} delay={i * 60} className="bg-white p-6 md:p-7">
+              <span className="text-[13px] font-extrabold text-brand">0{i + 1}</span>
+              <h3 className="mt-3 text-[18px] font-bold text-ink">{s.title}</h3>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-body">{s.text}</p>
+            </Reveal>
           ))}
         </ol>
       </div>

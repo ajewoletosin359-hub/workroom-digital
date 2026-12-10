@@ -1,165 +1,58 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { Bot, Workflow, AppWindow, Check, ChevronRight } from "lucide-react";
 import { services } from "@/data/services";
-import VideoShowcase from "./VideoShowcase";
-import AutomationShowcase from "./AutomationShowcase";
 import Reveal from "./Reveal";
 
-function CapabilityList({ items, label }: { items: string[]; label: string }) {
-  return (
-    <ul className="border-t border-white/10" aria-label={label}>
-      {items.map((c) => (
-        <li
-          key={c}
-          className="flex items-center gap-3 border-b border-white/[0.07] py-3 text-sm text-secondary"
-        >
-          <span className="tick" aria-hidden />
-          {c}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function ServiceCta({ label, href }: { label: string; href: string }) {
-  return (
-    <Link
-      href={href}
-      className="btn-arrow mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary link-underline"
-    >
-      {label} <ArrowUpRight size={15} aria-hidden />
-    </Link>
-  );
-}
-
-/* 02 visual: the real video pieces — no abstract stand-in. */
-function VideoVisual() {
-  return <VideoShowcase />;
-}
-
-/* 03 visual: the real audit screenshots — same files as Selected Work. */
-function SeoVisual() {
-  return (
-    <div className="grid gap-6">
-      <figure className="media-frame relative bg-[#0d1218]">
-        <Image
-          src="/seo/audit-overview.webp"
-          alt="SEO audit overview report showing overall site health"
-          width={1536}
-          height={1024}
-          className="h-auto w-full"
-          sizes="(max-width: 1024px) 100vw, 50vw"
-        />
-        <figcaption className="border-t border-white/10 px-5 py-3 font-mono text-[11px] text-muted">
-          Audit overview — site health at a glance
-        </figcaption>
-      </figure>
-      <figure className="media-frame relative bg-[#0d1218]">
-        <Image
-          src="/seo/audit-findings.webp"
-          alt="Detailed SEO findings across technical, on-page and content areas"
-          width={1536}
-          height={1024}
-          className="h-auto w-full"
-          sizes="(max-width: 1024px) 100vw, 50vw"
-        />
-        <figcaption className="border-t border-white/10 px-5 py-3 font-mono text-[11px] text-muted">
-          Detailed findings with recommended actions
-        </figcaption>
-      </figure>
-    </div>
-  );
-}
+const icons = { agents: Bot, automation: Workflow, webapp: AppWindow };
 
 export default function Services() {
-  const [automation, video, seo] = services;
   return (
-    <section id="services" aria-labelledby="services-heading" className="bg-deep scroll-mt-16">
-      <div className="container-editorial py-20 md:py-32">
-        <Reveal>
-          <p className="eyebrow">Services</p>
-          <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
-            <h2
-              id="services-heading"
-              className="max-w-xl font-display text-4xl uppercase leading-[0.95] tracking-tight text-primary md:text-6xl"
-            >
-              What I build
-            </h2>
-            <p className="max-w-sm text-[15px] leading-relaxed text-secondary">
-              Three connected capabilities, one goal: less busywork, clearer
-              communication, steadier growth.
-            </p>
-          </div>
-        </Reveal>
+    <section id="services" aria-labelledby="services-heading" className="scroll-mt-20 bg-white">
+      <div className="container-site py-20 md:py-24">
+        <div className="flex flex-col gap-4 border-b border-line pb-6 md:flex-row md:items-end md:justify-between">
+          <h2 id="services-heading" className="text-[clamp(1.6rem,3vw,2.1rem)] font-bold text-ink">
+            <span className="text-brand">AI Automation</span>
+            <span className="mx-3 font-light text-ink/30">|</span>
+            <span className="font-medium">What I build</span>
+          </h2>
+          <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-ink/70">
+            One service · three ways to deliver it
+          </p>
+        </div>
 
-        {/* 01 — large featured editorial block */}
-        <Reveal>
-          <article className="mt-14 border-t border-white/10 pt-10 md:pt-12">
-            <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-              <p className="font-display text-lg text-muted">{automation.index}</p>
-              <h3 className="font-display text-5xl uppercase leading-[0.9] tracking-tight text-primary md:text-7xl">
-                {automation.title}
-              </h3>
-            </div>
-            <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-14">
-              <div>
-                <p className="text-[15px] font-semibold text-accent">{automation.outcome}</p>
-                <p className="mt-3 max-w-md text-[16px] leading-relaxed text-secondary">
-                  {automation.description}
-                </p>
-                <ServiceCta label={automation.cta.label} href={automation.cta.href} />
-              </div>
-              <CapabilityList items={automation.capabilities} label="AI Automation capabilities" />
-            </div>
-            {/* Real automation proof — video, screenshots, documents */}
-            <div className="mt-10">
-              <AutomationShowcase />
-            </div>
-          </article>
-        </Reveal>
-
-        {/* 02 — media-oriented split */}
-        <Reveal>
-          <article className="grid items-center gap-8 border-t border-white/10 pt-10 md:pt-14 lg:grid-cols-2 lg:gap-14">
-            <div>
-              <p className="font-mono text-xs text-muted">{video.index} — AI Video</p>
-              <h3 className="mt-3 font-display text-3xl uppercase leading-[0.95] tracking-tight text-primary md:text-4xl">
-                {video.title}
-              </h3>
-              <p className="mt-2 text-[15px] font-semibold text-accent">{video.outcome}</p>
-              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-secondary">
-                {video.description}
-              </p>
-              <div className="mt-6">
-                <CapabilityList items={video.capabilities} label="AI Video capabilities" />
-              </div>
-              <ServiceCta label={video.cta.label} href={video.cta.href} />
-            </div>
-            <VideoVisual />
-          </article>
-        </Reveal>
-
-        {/* 03 — search-oriented split, reversed */}
-        <Reveal>
-          <article className="grid items-center gap-8 border-t border-white/10 pt-10 md:pt-14 lg:grid-cols-2 lg:gap-14">
-            <SeoVisual />
-            <div>
-              <p className="font-mono text-xs text-muted">{seo.index} — SEO</p>
-              <h3 className="mt-3 font-display text-3xl uppercase leading-[0.95] tracking-tight text-primary md:text-4xl">
-                {seo.title}
-              </h3>
-              <p className="mt-2 text-[15px] font-semibold text-accent">{seo.outcome}</p>
-              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-secondary">
-                {seo.description}
-              </p>
-              <div className="mt-6">
-                <CapabilityList items={seo.capabilities} label="SEO capabilities" />
-              </div>
-              <ServiceCta label={seo.cta.label} href={seo.cta.href} />
-            </div>
-          </article>
-        </Reveal>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {services.map((s, i) => {
+            const Icon = icons[s.id];
+            return (
+              <Reveal key={s.id} delay={i * 80}>
+                <article
+                  id={`service-${s.id}`}
+                  className="group flex h-full scroll-mt-28 flex-col rounded-card border border-line bg-white p-7 transition-all duration-200 hover:-translate-y-1 hover:border-brand/30 hover:shadow-card"
+                >
+                  <span className="grid h-12 w-12 place-items-center rounded-[6px] bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+                    <Icon size={22} aria-hidden />
+                  </span>
+                  <h3 className="mt-6 text-[20px] font-bold text-ink">{s.title}</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-body">{s.summary}</p>
+                  <ul className="mt-6 space-y-2.5 border-t border-line pt-6">
+                    {s.points.map((p) => (
+                      <li key={p} className="flex items-start gap-2.5 text-[14px] text-ink">
+                        <Check size={16} className="mt-0.5 shrink-0 text-go" aria-hidden />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href="#contact"
+                    className="mt-auto inline-flex items-center gap-1 pt-7 text-[13px] font-bold uppercase tracking-[0.04em] text-brand"
+                  >
+                    Discuss a project <ChevronRight size={15} aria-hidden />
+                  </Link>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

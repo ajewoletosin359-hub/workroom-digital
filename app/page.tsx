@@ -1,27 +1,22 @@
 import Hero from "@/components/Hero";
-import TrustBand from "@/components/TrustBand";
-import AboutPreview from "@/components/AboutPreview";
 import Services from "@/components/Services";
-import SelectedWork from "@/components/SelectedWork";
-import Tools from "@/components/Tools";
+import Work from "@/components/Work";
+import About from "@/components/About";
+import Testimonials from "@/components/Testimonials";
 import Process from "@/components/Process";
-import WhyWorkWithMe from "@/components/WhyWorkWithMe";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 
-// Single public page. Testimonials stay out until verified client
-// feedback exists (components/Testimonials.tsx retained for later).
+// Single public page. Testimonials render only once screenshots are added (data/content.ts).
 export default function Home() {
   return (
     <>
       <Hero />
-      <TrustBand />
-      <AboutPreview />
       <Services />
-      <SelectedWork />
-      <Tools />
+      <Work />
+      <About />
+      <Testimonials />
       <Process />
-      <WhyWorkWithMe />
       <Faq />
       <Contact />
     </>

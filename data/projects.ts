@@ -155,6 +155,51 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "n8n-job-aggregator",
+    title: "n8n Job Aggregator with API Cleanup & Normalization",
+    category: "automation",
+    tagline: "Many job APIs, one clean dataset",
+    summary:
+      "An n8n workflow that collects job listings from several public APIs, fixes inconsistent fields, puts everything into one standard format and removes duplicates.",
+    tools: ["n8n", "Remotive API", "Arbeitnow API", "HTTP requests", "JavaScript (Code nodes)", "Google Sheets"],
+    problem:
+      "Every job API returns data differently: field names, locations, employment types and links don't match, and the same listing can show up more than once.",
+    solution:
+      "On a schedule, each API's raw data is fetched, flattened and stored in its own Google Sheets tab. The sources are then merged, normalized and deduplicated into one reporting sheet with consistent job titles, company names, locations, employment types and links.",
+    gallery: [
+      {
+        src: "/automation/job-aggregator/cover.webp",
+        width: 1000,
+        height: 750,
+        caption: "The workflow and the cleaned, unified jobs sheet it produces",
+      },
+      {
+        src: "/automation/job-aggregator/workflow.webp",
+        width: 1018,
+        height: 255,
+        caption: "Workflow: two APIs fetched and flattened, merged, then normalized and deduplicated",
+      },
+      {
+        src: "/automation/job-aggregator/raw-remotive.webp",
+        width: 996,
+        height: 444,
+        caption: "Raw data from the Remotive API, stored in its own tab",
+      },
+      {
+        src: "/automation/job-aggregator/raw-arbeit.webp",
+        width: 985,
+        height: 439,
+        caption: "Raw data from the Arbeitnow API, stored in its own tab",
+      },
+      {
+        src: "/automation/job-aggregator/normalized-jobs.webp",
+        width: 991,
+        height: 438,
+        caption: "normalized_jobs: one standard format with a dedupe key for every listing",
+      },
+    ],
+  },
+  {
     slug: "ai-email-assistant",
     title: "AI Email Assistant with Automated Replies",
     category: "automation",

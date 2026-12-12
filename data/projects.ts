@@ -116,6 +116,25 @@ export const projects: Project[] = [
     docSrc: { src: "/case-studies/pdf/bail-bonz-gateway-case-study.pdf", title: "Bail Bonz Gateway: full case study" },
   },
   {
+    slug: "ai-email-assistant",
+    title: "AI Email Assistant with Automated Replies",
+    category: "automation",
+    tagline: "Every email read, labelled and answered",
+    summary:
+      "A Gmail workflow that reads each new email, extracts the key details, classifies the enquiry, applies the right Gmail label and sends a reply written for that category.",
+    tools: ["n8n", "Gmail", "AI language model", "Text classification", "Conditional routing"],
+    problem:
+      "Sorting the inbox by hand takes hours, customers wait too long for answers, and the same replies get written again and again.",
+    solution:
+      "New emails trigger the workflow. AI extracts the sender and details, a classifier sorts each one into course requests, consultation requests, payments or miscellaneous, and Gmail labels it and sends a reply tailored to that category.",
+    imageSrc: {
+      src: "/automation/ai-email-assistant.webp",
+      width: 1600,
+      height: 1200,
+      alt: "n8n workflow: Gmail trigger, AI information extractor, text classifier and Gmail label-and-reply steps",
+    },
+  },
+  {
     slug: "ai-lead-outreach-followup",
     title: "AI Lead Outreach & Follow-Up",
     category: "agents",

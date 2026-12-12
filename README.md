@@ -1,6 +1,6 @@
-# Workroom Digital — AI Automation · AI Video · SEO
+# Samuel Ajewole — AI Automation · AI Agents · Web Apps
 
-Single-page dark editorial portfolio for Workroom Digital.
+Single-page portfolio for Samuel Ajewole, deployed to Cloudflare Pages (`npm run deploy`).
 Next.js 14 + TypeScript + Tailwind + Lucide. One public route: `/`.
 
 ## Run
@@ -30,11 +30,9 @@ Supplied video/images are compressed on ingest — no need to ask.
 Convention: video → 720p H.264 + faststart, images → web-appropriate
 sizes. Optimized copies live under `public/`:
 
-- Logo: `public/images/brand/logo.png`
+- Logo: `public/images/brand/logo.svg`
 - Portrait: `public/images/profile/profile-main.jpg`
-- Videos: `public/videos/projects/*.mp4`
 - Automation: `public/automation/` (video, screenshots, PDF guides)
-- SEO: `public/seo/*.webp`
 - Fonts (self-hosted): `public/fonts/*.woff2`
 - OG image: `public/images/social/og-default.png` (1200×630)
 

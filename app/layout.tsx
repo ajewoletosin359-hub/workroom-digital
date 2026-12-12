@@ -36,7 +36,6 @@ export const metadata: Metadata = {
     siteName: site.name,
     title,
     description,
-    // TODO: regenerate og-default.png with the new design and name.
     images: [{ url: "/images/social/og-default.png", width: 1200, height: 630 }],
   },
   twitter: {

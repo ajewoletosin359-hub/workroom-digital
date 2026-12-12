@@ -2,11 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { FileText, Play, X, ArrowUpRight, Clock } from "lucide-react";
+import { FileText, Play, X, ArrowUpRight, Clock, ChevronDown } from "lucide-react";
 import { projects, categoryLabels, type Project, type ProjectCategory } from "@/data/projects";
 import Reveal from "./Reveal";
 
 type Filter = "all" | ProjectCategory;
+
+/** Cards shown before "Show all projects". The first ones in data/projects.ts are the strongest. */
+const INITIAL_COUNT = 9;
 
 /* Card thumbnail: the real screenshot, the video's first frame, or a cover for PDFs. */
 function Thumb({ p }: { p: Project }) {
@@ -228,6 +231,7 @@ export default function Work() {
   const [filter, setFilter] = useState<Filter>("all");
   const [active, setActive] = useState<Project | null>(null);
   const close = useCallback(() => setActive(null), []);
+  const [expanded, setExpanded] = useState(false);
 
   // Only show filter tabs for categories that actually have projects.
   const filters = useMemo(() => {
@@ -241,6 +245,8 @@ export default function Work() {
   }, []);
 
   const shown = filter === "all" ? projects : projects.filter((p) => p.category === filter);
+  const visible = expanded ? shown : shown.slice(0, INITIAL_COUNT);
+  const hiddenCount = shown.length - visible.length;
 
   return (
     <section id="work" aria-labelledby="work-heading" className="scroll-mt-20 bg-mist">
@@ -262,7 +268,10 @@ export default function Work() {
               key={f.id}
               role="tab"
               aria-selected={filter === f.id}
-              onClick={() => setFilter(f.id)}
+              onClick={() => {
+                setFilter(f.id);
+                setExpanded(false);
+              }}
               className={`rounded-[4px] border px-4 py-2.5 text-[13px] font-semibold transition-colors ${
                 filter === f.id
                   ? "border-brand bg-brand text-white"
@@ -275,7 +284,7 @@ export default function Work() {
         </div>
 
         <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((p, i) => (
+          {visible.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 3) * 70}>
               <button
                 onClick={() => setActive(p)}
@@ -285,13 +294,8 @@ export default function Work() {
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[3px] bg-white shadow-card ring-1 ring-line transition-shadow duration-300 group-hover:shadow-lift">
                   <Thumb p={p} />
                 </div>
-                <div className="mt-4 flex items-center justify-between gap-3">
+                <div className="mt-4">
                   <span className="pill">{categoryLabels[p.category]}</span>
-                  {p.timeline ? (
-                    <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-muted">
-                      <Clock size={13} aria-hidden /> {p.timeline}
-                    </span>
-                  ) : null}
                 </div>
                 <h3 className="mt-3 text-[18px] font-bold leading-snug text-ink transition-colors group-hover:text-brand">
                   {p.title}
@@ -301,6 +305,22 @@ export default function Work() {
             </Reveal>
           ))}
         </div>
+
+        {hiddenCount > 0 || expanded ? (
+          <div className="mt-12 flex justify-center">
+            <button
+              onClick={() => {
+                if (expanded) document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+                setExpanded((v) => !v);
+              }}
+              aria-expanded={expanded}
+              className="btn btn-ghost"
+            >
+              {expanded ? "Show fewer projects" : `Show all projects (${shown.length})`}
+              <ChevronDown size={15} aria-hidden className={expanded ? "rotate-180" : ""} />
+            </button>
+          </div>
+        ) : null}
 
         {/* Inline call-to-action strip */}
         <Reveal>

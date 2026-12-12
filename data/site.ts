@@ -13,7 +13,9 @@ export const site = {
   // Logo mark (the gradient "S"); the name is set as text beside it.
   logoSrc: "/images/brand/logo.svg",
   // Only verified profile URLs.
+  fiverrUrl: "https://www.fiverr.com/s/8xKPE5V",
   socials: [
+    { label: "Fiverr", href: "https://www.fiverr.com/s/8xKPE5V" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/samuel-ajewole-263434423" },
   ] as { label: string; href: string }[],
   nav: [

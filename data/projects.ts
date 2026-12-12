@@ -211,6 +211,33 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "copart-ebay-vehicle-deal-finder",
+    title: "Automated Copart & eBay Vehicle Deal Finder",
+    category: "automation",
+    tagline: "Auction cars priced against the market, automatically",
+    summary:
+      "An n8n workflow for car flippers and dealers that cross-references live Copart auction listings against active eBay market comps, then calculates acquisition cost, market value and profit margin for every vehicle.",
+    tools: ["n8n", "JavaScript (ES6+)", "Copart API", "eBay Browse API", "JSON data pipelines", "Google Sheets", "Telegram"],
+    problem:
+      "Finding profitable auction cars means researching market prices one listing at a time, and the numbers from different sources rarely line up.",
+    solution:
+      "The workflow extracts Copart specs, VIN, mileage, auction prices and repair estimates, pulls eBay comps to average the market value, and scores each deal into tiers (Excellent at 60% of market value or less, Good at 70% or less). Results come out in one JSON schema, saved to Google Sheets and sent as deal alerts in Telegram.",
+    gallery: [
+      {
+        src: "/automation/car-deal-finder/cover.webp",
+        width: 1200,
+        height: 900,
+        caption: "Workflow: Copart pages loop, eBay comps loop, deal scoring and delivery",
+      },
+      {
+        src: "/automation/car-deal-finder/workflow-and-alerts.webp",
+        width: 1741,
+        height: 770,
+        caption: "The workflow next to the deal alerts it sends to Telegram",
+      },
+    ],
+  },
+  {
     slug: "n8n-job-aggregator",
     title: "n8n Job Aggregator with API Cleanup & Normalization",
     category: "automation",

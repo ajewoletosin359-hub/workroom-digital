@@ -172,6 +172,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "rag-ecommerce-chatbot",
+    title: "RAG-Based AI Chatbot for E-commerce",
+    category: "agents",
+    tagline: "Customer answers grounded in the company's own knowledge",
+    summary:
+      "An AI customer-support chatbot for an e-commerce business that answers by email using the company's knowledge base, covering products, pricing, refunds and returns, shipping and logistics, instead of generic AI responses.",
+    tools: ["n8n", "OpenAI", "OpenAI embeddings", "Supabase vector store", "Gmail", "Google Drive"],
+    problem:
+      "Support teams answer the same questions about products, prices, returns and shipping all day, and a generic AI chatbot doesn't know the company's real policies.",
+    solution:
+      "Company documents are loaded from Google Drive, embedded with OpenAI and stored in a Supabase vector store. When a customer emails, an AI agent with memory searches that knowledge base and replies with a fast, relevant answer grounded in the company's own information.",
+    imageSrc: {
+      src: "/automation/rag-ecommerce-chatbot.webp",
+      width: 985,
+      height: 739,
+      alt: "n8n workflow: Gmail trigger, AI agent with Supabase vector store tool, and a document ingestion flow with OpenAI embeddings",
+    },
+  },
+  {
     slug: "telegram-multi-tool-ai-agent",
     title: "Telegram Multi-Tool AI Agent",
     category: "agents",

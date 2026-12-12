@@ -257,6 +257,30 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "real-time-signal-tracker",
+    title: "Automated Real-Time Data & Signal Tracker",
+    category: "automation",
+    tagline: "New trading signals detected and broadcast instantly",
+    summary:
+      "A real-time monitoring system in n8n that polls internal API endpoints for crypto and stock trading signals, checks each one against historic logs in Google Sheets and broadcasts newly detected signals via Telegram.",
+    tools: ["n8n", "REST APIs", "JavaScript", "Google Sheets API", "Telegram Bot API"],
+    problem:
+      "Tracking signals by hand is slow and error-prone: setups get missed, and the same alert can be sent twice.",
+    solution:
+      "HTTP requests with custom headers fetch live setups continuously. JavaScript cleans the nested JSON and compares timestamps with existing records to prevent duplicates. New signals (coin name, entry price, tier, signal score) are written to Google Sheets and sent as formatted Telegram alerts. The same design works for stock movements, e-commerce pricing or live lead capture into any CRM.",
+    stats: [
+      { value: "3", label: "signal feeds: High-Conviction, VIP Buy and Pro" },
+      { value: "4", label: "fields logged per signal: coin, entry price, tier, score" },
+      { value: "Instant", label: "Telegram alert for every new setup" },
+    ],
+    imageSrc: {
+      src: "/automation/signal-tracker.webp",
+      width: 1345,
+      height: 1009,
+      alt: "n8n workflow polling three signal APIs, deduplicating against Google Sheets and sending Telegram alerts",
+    },
+  },
+  {
     slug: "job-scraper-ats-resume-tailor",
     title: "AI-Powered Job Scraper & ATS Resume Tailor",
     category: "automation",

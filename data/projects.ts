@@ -116,6 +116,62 @@ export const projects: Project[] = [
     docSrc: { src: "/case-studies/pdf/bail-bonz-gateway-case-study.pdf", title: "Bail Bonz Gateway: full case study" },
   },
   {
+    slug: "ai-quoting-estimating-agent",
+    title: "AI Quoting & Estimating Agent for Contractors",
+    category: "agents",
+    tagline: "From site photos in Discord to a quote in Jobber",
+    summary:
+      "An AI quoting tool and full estimating system for a multi-trade home services business. Contractors describe the job and send site photos to a GPT-powered chatbot on Discord; the system prices it, creates the quote in Jobber, files the photos and follows up automatically.",
+    tools: ["n8n", "OpenAI", "Jobber GraphQL", "Google Workspace", "Google Drive", "Gmail", "Discord"],
+    problem:
+      "Quoting across several trades meant gathering job details and photos by hand, looking up prices, typing quotes into Jobber and remembering to follow up, all while contractors are out on site.",
+    solution:
+      "A Discord chatbot collects the job details and photos. The system organizes them, prices the work with a 4-tier pricing engine connected to the client's Master Pricing Database, creates the quote in Jobber, saves the photos to Google Drive and sends automatic follow-up emails.",
+    stats: [
+      { value: "14+", label: "workflows running live" },
+      { value: "4-tier", label: "pricing engine on the client's Master Pricing Database" },
+      { value: "1 chat", label: "from site photos to a Jobber quote" },
+    ],
+    gallery: [
+      {
+        src: "/automation/contractor-quoting/cover.webp",
+        width: 1000,
+        height: 750,
+        caption: "Discord chat agent, pricing engine and Jobber quote workflows",
+      },
+      {
+        src: "/automation/contractor-quoting/discord-chat-agent.webp",
+        width: 1025,
+        height: 266,
+        caption: "Discord webhook → OpenAI assistant → reply in Discord, or send to the pricing engine",
+      },
+      {
+        src: "/automation/contractor-quoting/pricing-engine.webp",
+        width: 1036,
+        height: 229,
+        caption: "Pricing engine: Master Pricing Database first, OpenAI pricing as a fallback",
+      },
+      {
+        src: "/automation/contractor-quoting/jobber-quote.webp",
+        width: 1039,
+        height: 386,
+        caption: "Jobber: client lookup, client, property and quote mutations, with dead-letter error handling",
+      },
+      {
+        src: "/automation/contractor-quoting/gmail-attachment-parser.webp",
+        width: 1042,
+        height: 364,
+        caption: "Gmail attachments parsed, classified with OpenAI and mapped to the Master Pricing Database",
+      },
+      {
+        src: "/automation/contractor-quoting/drive-job-folders.webp",
+        width: 1043,
+        height: 392,
+        caption: "Google Drive job folders created automatically when Jobber creates a job",
+      },
+    ],
+  },
+  {
     slug: "telegram-multi-tool-ai-agent",
     title: "Telegram Multi-Tool AI Agent",
     category: "agents",

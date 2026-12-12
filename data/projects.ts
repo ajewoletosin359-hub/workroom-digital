@@ -455,6 +455,10 @@ export const projects: Project[] = [
       "Every opportunity looks worth a meeting until it isn't, and teams burn hours reading deals that never fit their criteria.",
     solution:
       "Criteria are defined once. Every deal is screened against them, logged, and only qualified ones trigger a Telegram alert.",
+    gallery: [
+      { src: "/automation/deal-screening-cover.webp", width: 1000, height: 750, caption: "Overview" },
+      { src: "/automation/deal-screening-workflow.webp", width: 1225, height: 266, caption: "Workflow: email and webhook intake, OpenAI extraction and scoring, PASS / REVIEW / REJECT routing to Telegram and Sheets" },
+    ],
     docSrc: { src: "/automation/deal-screening.pdf", title: "Deal screening: workflow documentation" },
   },
   {
@@ -470,6 +474,10 @@ export const projects: Project[] = [
       "Brand conversations on Reddit move fast. By the time a team notices a thread, the moment to respond has passed.",
     solution:
       "Continuous monitoring, AI scoring of every mention, replies where they count and a daily Slack digest.",
+    gallery: [
+      { src: "/automation/reddit-monitoring-cover.webp", width: 1000, height: 750, caption: "Overview" },
+      { src: "/automation/reddit-monitoring-workflow.webp", width: 1367, height: 218, caption: "Workflow: daily brand search on Reddit, AI post analysis, helpful comments, Sheets log and a Slack summary" },
+    ],
     docSrc: { src: "/automation/reddit-monitoring.pdf", title: "Brand monitoring: workflow documentation" },
   },
 ];

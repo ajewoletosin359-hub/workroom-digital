@@ -257,6 +257,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "lead-scoring-sales-prioritization",
+    title: "Automated Lead Scoring & Sales Prioritization",
+    category: "automation",
+    tagline: "The hottest leads rise to the top automatically",
+    summary:
+      "A Make.com automation that gives every lead a live score based on how they engage, so sales teams handling high lead volumes always know who to call first.",
+    tools: ["Make.com", "Webhooks", "Google Sheets", "HubSpot CRM", "Email validation"],
+    problem:
+      "With a high volume of leads, the sales team couldn't tell which prospects were most interested, so valuable opportunities were missed or followed up too late.",
+    solution:
+      "Landing-page form submissions and follow-up actions (catalog downloads, email clicks and WhatsApp responses) arrive through a webhook. Each interaction updates the lead's score in Google Sheets and syncs it to HubSpot, so the team can instantly see and prioritize the most valuable prospects. The client reported time saved, better sales conversations and higher conversion rates.",
+    imageSrc: {
+      src: "/automation/lead-scoring-make.webp",
+      width: 1400,
+      height: 1050,
+      alt: "Make.com scenario: webhook, routers, Google Sheets lead scoring updates and HubSpot contact and deal creation",
+    },
+  },
+  {
     slug: "real-time-signal-tracker",
     title: "Automated Real-Time Data & Signal Tracker",
     category: "automation",

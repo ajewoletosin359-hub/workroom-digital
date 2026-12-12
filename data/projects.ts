@@ -276,6 +276,30 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "social-media-content-automation",
+    title: "AI-Powered Social Media Content Automation",
+    category: "automation",
+    tagline: "One brief in, platform-ready posts out",
+    summary:
+      "A Make.com distribution engine that takes one content brief and turns it into posts written for each platform, then publishes them automatically.",
+    tools: ["Make.com", "Google Drive", "Google Gemini", "Dropbox", "LinkedIn", "Facebook Pages", "Instagram for Business"],
+    problem:
+      "Sharing the same update everywhere means rewriting it for each platform's audience and format, then uploading the media and posting by hand, every single time.",
+    solution:
+      "The scenario watches a Google Drive folder for new briefs. Google Gemini rewrites each brief for LinkedIn, Facebook and Instagram, Dropbox handles the file uploads and share links, and each post is published automatically.",
+    stats: [
+      { value: "1", label: "brief per run" },
+      { value: "3", label: "platforms: LinkedIn, Facebook and Instagram" },
+      { value: "15 min", label: "checks for new briefs every 15 minutes" },
+    ],
+    imageSrc: {
+      src: "/automation/social-media-make.webp",
+      width: 1301,
+      height: 976,
+      alt: "Make.com scenario: Google Drive watch, Gemini rewrites per platform, Dropbox uploads, and posting to Instagram, LinkedIn and Facebook",
+    },
+  },
+  {
     slug: "real-time-signal-tracker",
     title: "Automated Real-Time Data & Signal Tracker",
     category: "automation",

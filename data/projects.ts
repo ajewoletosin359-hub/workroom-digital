@@ -116,6 +116,45 @@ export const projects: Project[] = [
     docSrc: { src: "/case-studies/pdf/bail-bonz-gateway-case-study.pdf", title: "Bail Bonz Gateway: full case study" },
   },
   {
+    slug: "telegram-multi-tool-ai-agent",
+    title: "Telegram Multi-Tool AI Agent",
+    category: "agents",
+    tagline: "One chat that emails, schedules and researches",
+    summary:
+      "A production-style AI agent in Telegram. It takes text or voice messages, then uses specialist sub-agents for email, calendar and research, plus a contact database, before replying in the chat.",
+    tools: ["n8n", "Telegram", "Google Gemini", "Google Sheets", "Gmail", "Google Calendar", "Wikipedia", "Hacker News"],
+    problem:
+      "A single LLM prompt can answer questions, but it can't actually look up a contact, send an email or book a meeting. Real work needs an agent that can use tools.",
+    solution:
+      "A Telegram trigger routes voice and text: voice notes are downloaded and transcribed first. A Gemini-powered AI agent with memory then calls the right tool (contact database, email agent, calendar agent or research agent) and replies in Telegram.",
+    gallery: [
+      {
+        src: "/automation/telegram-agent/main.webp",
+        width: 960,
+        height: 720,
+        caption: "Main agent: voice/text routing, transcription, Gemini agent with memory and four tools",
+      },
+      {
+        src: "/automation/telegram-agent/email-agent.webp",
+        width: 740,
+        height: 328,
+        caption: "Email agent: sends emails and reads messages in Gmail",
+      },
+      {
+        src: "/automation/telegram-agent/calendar-agent.webp",
+        width: 935,
+        height: 321,
+        caption: "Calendar agent: creates events, invites attendees and checks the schedule",
+      },
+      {
+        src: "/automation/telegram-agent/research-agent.webp",
+        width: 740,
+        height: 333,
+        caption: "Research agent: looks things up on Wikipedia and Hacker News",
+      },
+    ],
+  },
+  {
     slug: "ai-email-assistant",
     title: "AI Email Assistant with Automated Replies",
     category: "automation",

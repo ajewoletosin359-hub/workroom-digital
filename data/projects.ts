@@ -257,6 +257,30 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "job-scraper-ats-resume-tailor",
+    title: "AI-Powered Job Scraper & ATS Resume Tailor",
+    category: "automation",
+    tagline: "New jobs found, scored and matched with a tailored resume",
+    summary:
+      "An n8n workflow that automates job-search prep end to end: it scrapes new openings, scores each one against a target profile and writes an ATS-optimized resume tailored to every strong match.",
+    tools: ["n8n", "Apify", "LangChain", "OpenAI API", "Google Sheets", "Google Docs", "Google Drive"],
+    problem:
+      "Job hunting means checking several job boards, reading every description, judging the fit and rewriting the resume for each application, which takes hours.",
+    solution:
+      "LinkedIn and Indeed jobs are scraped with Apify and merged into one clean schema. OpenAI scores each description from 0 to 100, and anything below 80 stops early to save API costs. For each top match, the master resume is pulled from Google Docs and rewritten for that job, saved to Google Drive and logged in a Google Sheet with the date, score, reasoning and links.",
+    stats: [
+      { value: "2", label: "job boards scraped: LinkedIn and Indeed" },
+      { value: "0–100", label: "AI match score for every job" },
+      { value: "80+", label: "score needed for a tailored resume" },
+    ],
+    imageSrc: {
+      src: "/automation/job-scraper-resume-tailor.webp",
+      width: 1147,
+      height: 860,
+      alt: "n8n workflow: LinkedIn and Indeed scraping via Apify, AI job scoring, resume customization and logging to Google Sheets",
+    },
+  },
+  {
     slug: "n8n-job-aggregator",
     title: "n8n Job Aggregator with API Cleanup & Normalization",
     category: "automation",

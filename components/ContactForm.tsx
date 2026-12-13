@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ChevronRight, MessageCircle } from "lucide-react";
+import { CalendarDays, ChevronRight, MessageCircle } from "lucide-react";
 import { site } from "@/data/site";
 import { services } from "@/data/services";
 
@@ -143,6 +143,9 @@ export default function ContactForm() {
         <button type="button" onClick={sendWhatsApp} className="btn btn-brand w-full sm:w-auto">
           <MessageCircle size={15} aria-hidden /> Send on WhatsApp
         </button>
+        <a href={site.calendarUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full sm:w-auto">
+          <CalendarDays size={15} aria-hidden /> Book a call
+        </a>
       </div>
     </form>
   );

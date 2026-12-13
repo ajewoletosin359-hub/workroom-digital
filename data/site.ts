@@ -9,7 +9,7 @@ export const site = {
   email: "ajewoletosin359@gmail.com",
   whatsapp: "https://wa.me/2349031413869",
   whatsappLabel: "+234 903 141 3869",
-  calendarUrl: "", // optional: e.g. https://cal.com/your-name/intro
+  calendarUrl: "https://calendly.com/ajewoletosin359/30min",
   // Logo mark (the gradient "S"); the name is set as text beside it.
   logoSrc: "/images/brand/logo.svg",
   // Only verified profile URLs.

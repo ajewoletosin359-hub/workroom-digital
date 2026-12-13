@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, Star, Bot } from "lucide-react";
+import { ChevronRight, Star, Bot, CalendarDays } from "lucide-react";
 import { site } from "@/data/site";
 import { services } from "@/data/services";
 
@@ -45,9 +45,9 @@ export default function Hero() {
             <Link href="#contact" className="btn btn-brand">
               Start a project <ChevronRight size={15} aria-hidden />
             </Link>
-            <Link href="#work" className="btn btn-ghost">
-              See my work <ChevronRight size={15} aria-hidden />
-            </Link>
+            <a href={site.calendarUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              <CalendarDays size={15} aria-hidden /> Book a 30-min call
+            </a>
           </div>
         </div>
 

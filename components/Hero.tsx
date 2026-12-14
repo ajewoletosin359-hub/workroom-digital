@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, Star, Bot, CalendarDays } from "lucide-react";
 import { site } from "@/data/site";
-import { services } from "@/data/services";
 
 export default function Hero() {
   return (
@@ -20,7 +19,7 @@ export default function Hero() {
         }}
       />
 
-      <div className="container-site relative grid items-center gap-12 pt-12 md:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-20">
+      <div className="container-site relative grid items-center gap-12 pt-12 md:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-20 pb-16 md:pb-20">
         {/* Text */}
         <div className="text-center lg:text-left">
           <p className="text-[13px] font-semibold text-body">{site.availability}</p>
@@ -97,28 +96,6 @@ export default function Hero() {
             </span>
           </a>
         </div>
-      </div>
-
-      {/* Service tabs */}
-      <div className="container-site relative">
-        <nav aria-label="Services" className="mt-14 flex justify-center overflow-x-auto no-scrollbar lg:mt-16">
-          <ul className="flex gap-1 md:gap-4">
-            {services.map((s, i) => (
-              <li key={s.id}>
-                <Link
-                  href={`#service-${s.id}`}
-                  className={`block whitespace-nowrap border-b-[3px] px-3 pb-4 text-[14px] font-semibold transition-colors ${
-                    i === 0
-                      ? "border-brand text-brand"
-                      : "border-transparent text-ink hover:border-brand/40 hover:text-brand"
-                  }`}
-                >
-                  {s.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </div>
     </section>
   );

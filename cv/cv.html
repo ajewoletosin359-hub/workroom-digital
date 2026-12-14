@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Samuel Ajewole – CV</title>
+<style>
+  @font-face { font-family: Manrope; font-weight: 400; src: url(../public/fonts/Manrope-400.woff2) format("woff2"); }
+  @font-face { font-family: Manrope; font-weight: 500; src: url(../public/fonts/Manrope-500.woff2) format("woff2"); }
+  @font-face { font-family: Manrope; font-weight: 600; src: url(../public/fonts/Manrope-600.woff2) format("woff2"); }
+  @font-face { font-family: Manrope; font-weight: 700 800; src: url(../public/fonts/Manrope-700.woff2) format("woff2"); }
+
+  :root {
+    --ink: #16195C; --body: #3D4066; --muted: #6B6F8E; --line: #E4E5F0; --mist: #F6F6FB;
+    --brand: #4B22D6; --night: #120A44; --blue: #2E5BFF; --soft: #EEEAFE; --go: #12C98B;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: Manrope, "Segoe UI", sans-serif; color: var(--body); font-size: 9.2pt; line-height: 1.5;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+
+  .page { width: 210mm; height: 297mm; display: grid; grid-template-columns: 66mm 1fr; overflow: hidden;
+          page-break-after: always; break-after: page; position: relative; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  /* ---------- Sidebar ---------- */
+  .side { background: var(--night); color: rgba(255,255,255,.82); padding: 12mm 8mm 11mm 9mm; position: relative; overflow: hidden; }
+  .side::before, .side::after { content: ""; position: absolute; border-radius: 10mm; transform: rotate(25deg); pointer-events: none; }
+  .side::before { width: 70mm; height: 70mm; right: -38mm; bottom: -30mm; background: linear-gradient(160deg, rgba(75,34,214,.55), rgba(46,91,255,.25)); }
+  .side::after  { width: 40mm; height: 40mm; left: -24mm; top: 92mm; background: rgba(255,255,255,.04); }
+  .side > * { position: relative; z-index: 1; }
+
+  .photo-wrap { width: 34mm; height: 34mm; margin: 0 auto 2mm; position: relative; }
+  .photo-wrap::before { content: ""; position: absolute; inset: -1.6mm; border-radius: 50%;
+                        background: conic-gradient(from 200deg, #6B5CFF, var(--go), #6B5CFF); }
+  .photo { position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 1.2mm solid var(--night); }
+
+  .s-block { margin-top: 6.5mm; }
+  .s-title { display: flex; align-items: center; gap: 2.4mm; color: #fff; font-weight: 800; font-size: 8pt;
+             letter-spacing: .14em; text-transform: uppercase; margin-bottom: 3mm; }
+  .s-title::before { content: ""; width: 4.2mm; height: 2.2mm; background: var(--go); transform: skewX(-14deg); flex: none; }
+
+  .contact li { list-style: none; display: grid; grid-template-columns: 4.6mm 1fr; gap: 2mm; align-items: start; margin-bottom: 2.2mm; font-size: 8.4pt; word-break: break-word; }
+  .contact svg { width: 3.6mm; height: 3.6mm; margin-top: .5mm; stroke: #9C8CFF; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .contact .lbl { display: block; color: rgba(255,255,255,.5); font-size: 7pt; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; }
+  .contact .val { color: #fff; font-weight: 600; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 1.6mm; }
+  .chip { font-size: 7.8pt; font-weight: 600; color: #fff; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.14);
+          border-radius: 1mm; padding: .7mm 2.2mm; }
+
+  .ticks li { list-style: none; position: relative; padding-left: 4.4mm; margin-bottom: 1.5mm; font-size: 8.6pt; color: rgba(255,255,255,.88); }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 2.2mm; height: 1.2mm; background: #9C8CFF; transform: skewX(-14deg); }
+
+  .side p.small { font-size: 8.4pt; }
+  .side strong { color: #fff; font-weight: 700; }
+  .lang { display: grid; grid-template-columns: 1fr auto; row-gap: 1.4mm; font-size: 8.6pt; }
+  .lang span:nth-child(even) { color: rgba(255,255,255,.55); font-size: 7.8pt; }
+
+  .stars { color: #F5A623; letter-spacing: .12em; font-size: 10pt; }
+
+  /* ---------- Main ---------- */
+  .main { padding: 12mm 12mm 11mm 11mm; display: flex; flex-direction: column; }
+
+  .head { display: grid; grid-template-columns: 15mm 1fr; gap: 4mm; align-items: center; }
+  .head img { width: 15mm; height: 15mm; }
+  .name { color: var(--ink); font-weight: 800; font-size: 27pt; line-height: 1.02; letter-spacing: -.02em; }
+  .role { margin-top: 3.2mm; display: inline-flex; align-items: center; gap: 2.5mm; color: var(--brand); font-weight: 800;
+          font-size: 9pt; letter-spacing: .16em; text-transform: uppercase; }
+  .role::before { content: ""; width: 9mm; height: 2.2mm; background: var(--go); transform: skewX(-14deg); }
+  .sub { margin-top: 1.4mm; color: var(--muted); font-weight: 600; font-size: 9.4pt; }
+
+  .h { display: flex; align-items: center; gap: 3mm; margin: 5.5mm 0 3mm; color: var(--ink); font-weight: 800; font-size: 12pt; letter-spacing: -.01em; }
+  .h::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .h .n { color: var(--brand); font-size: 8pt; font-weight: 800; letter-spacing: .14em; }
+
+  .lead { font-size: 9.3pt; color: var(--body); line-height: 1.6; }
+  .lead strong { color: var(--ink); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 3.5mm; }
+  .stat { border: 1px solid var(--line); border-radius: 1.2mm; padding: 2mm 3mm; background: var(--mist); }
+  .stat b { display: block; color: var(--brand); font-size: 15pt; font-weight: 800; line-height: 1.1; }
+  .stat span { font-size: 7.8pt; font-weight: 600; color: var(--muted); line-height: 1.3; display: block; margin-top: .6mm; }
+
+  .job { display: grid; grid-template-columns: 4mm 1fr; column-gap: 3mm; position: relative; padding-bottom: 3mm; }
+  .job::before { content: ""; position: absolute; left: 1.55mm; top: 4mm; bottom: 0; width: .5mm; background: var(--line); }
+  .job:last-of-type::before { display: none; }
+  .dot { width: 3.6mm; height: 3.6mm; border-radius: 50%; margin-top: .9mm; background: #fff; border: .9mm solid var(--brand); position: relative; z-index: 1; }
+  .job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .job h3 { color: var(--ink); font-weight: 800; font-size: 10pt; line-height: 1.3; }
+  .when { flex: none; font-size: 7.6pt; font-weight: 800; color: var(--brand); background: var(--soft); border-radius: 1mm; padding: .5mm 2mm; letter-spacing: .04em; }
+  .where { color: var(--muted); font-weight: 600; font-size: 8.6pt; margin-top: .2mm; }
+  .job ul { margin-top: 1.4mm; }
+  .job li, .bul li { list-style: none; position: relative; padding-left: 4mm; margin-bottom: 1mm; }
+  .job li::before, .bul li::before { content: ""; position: absolute; left: 0; top: 2.05mm; width: 2mm; height: 1.1mm; background: var(--go); transform: skewX(-14deg); }
+  .job li strong, .bul li strong { color: var(--ink); }
+  .tools-line { margin-top: 1mm; font-size: 8pt; color: var(--muted); }
+  .tools-line b { color: var(--ink); font-weight: 700; }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; margin-bottom: 4mm; }
+  .proj { border: 1px solid var(--line); border-radius: 1.4mm; padding: 2.6mm 3.4mm 2.6mm 3.8mm; position: relative; overflow: hidden; break-inside: avoid; }
+  .proj::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1mm; background: linear-gradient(180deg, var(--brand), var(--blue)); }
+  .proj .pill { display: inline-block; font-size: 6.8pt; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); background: var(--soft); border-radius: .8mm; padding: .3mm 1.6mm; }
+  .proj h4 { margin-top: 1.2mm; color: var(--ink); font-weight: 800; font-size: 9.2pt; line-height: 1.3; }
+  .proj p { margin-top: .8mm; font-size: 8pt; line-height: 1.4; }
+  .proj .t { margin-top: 1.4mm; font-size: 7.4pt; color: var(--muted); font-weight: 600; }
+
+  .process { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; }
+  .step { background: var(--mist); border-radius: 1.2mm; padding: 2.6mm 2.4mm; }
+  .step b { display: block; color: var(--brand); font-size: 7.4pt; font-weight: 800; letter-spacing: .12em; }
+  .step h5 { color: var(--ink); font-size: 9pt; font-weight: 800; margin-top: .4mm; }
+  .step p { font-size: 7.6pt; line-height: 1.4; margin-top: .8mm; }
+
+  .cta { margin-top: auto; border-radius: 1.6mm; padding: 4mm 6mm; color: #fff; position: relative; overflow: hidden;
+         background: linear-gradient(115deg, var(--brand) 0%, #3A3BE8 55%, var(--blue) 100%); display: grid; grid-template-columns: 1fr auto; gap: 4mm; align-items: center; }
+  .cta::after { content: ""; position: absolute; right: -14mm; top: -18mm; width: 44mm; height: 44mm; border-radius: 8mm; transform: rotate(25deg); background: rgba(255,255,255,.08); }
+  .cta h4 { font-size: 11pt; font-weight: 800; line-height: 1.25; }
+  .cta p { font-size: 8.6pt; color: rgba(255,255,255,.85); margin-top: 1mm; }
+  .btn { position: relative; z-index: 1; display: inline-block; color: #0A3B2A; font-weight: 800; font-size: 8.6pt; padding: 2.4mm 5mm; }
+  .btn::before { content: ""; position: absolute; inset: 0; background: var(--go); transform: skewX(-14deg); z-index: -1; border-radius: .6mm; }
+  .cta .links { font-size: 8pt; margin-top: 2mm; color: #fff; font-weight: 700; }
+
+  .footnote { margin-top: 3mm; font-size: 7.4pt; color: var(--muted); text-align: right; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1 ======================= -->
+<section class="page">
+  <aside class="side">
+    <div class="photo-wrap"><img class="photo" src="portrait.jpg" alt="Samuel Ajewole"></div>
+
+    <div class="s-block">
+      <div class="s-title">Contact</div>
+      <ul class="contact">
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <a href="mailto:ajewoletosin359@gmail.com"><span class="lbl">Email</span><span class="val">ajewoletosin359@gmail.com</span></a></li>
+        <li><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          <a href="https://wa.me/2349031413869"><span class="lbl">Phone / WhatsApp</span><span class="val">+234 903 141 3869</span></a></li>
+        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <a href="https://samuelajewole.pages.dev"><span class="lbl">Portfolio</span><span class="val">samuelajewole.pages.dev</span></a></li>
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+          <a href="https://calendly.com/ajewoletosin359/30min"><span class="lbl">Book a 30-min call</span><span class="val" style="font-size:7.7pt">calendly.com/ajewoletosin359</span></a></li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span><span class="lbl">Location</span><span class="val">Akure, Nigeria · works remotely</span></span></li>
+      </ul>
+    </div>
+
+    <div class="s-block">
+      <div class="s-title">Profiles</div>
+      <ul class="contact">
+        <li><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+          <a href="https://www.fiverr.com/s/8xKPE5V"><span class="lbl">Fiverr</span><span class="val">fiverr.com/s/8xKPE5V</span></a></li>
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+          <a href="https://www.linkedin.com/in/samuel-ajewole-263434423"><span class="lbl">LinkedIn</span><span class="val">linkedin.com/in/samuel-ajewole-263434423</span></a></li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.6 12.6 0 0 0-6.6 0C5.7 1.5 4.6 1.8 4.6 1.8a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 3 9c0 5.1 3 6.3 6 6.6a3 3 0 0 0-.9 2.4V21.5"/></svg>
+          <a href="https://github.com/ajewoletosin359-hub"><span class="lbl">GitHub</span><span class="val">github.com/ajewoletosin359-hub</span></a></li>
+      </ul>
+    </div>
+
+    <div class="s-block">
+      <div class="s-title">What I build</div>
+      <ul class="ticks">
+        <li><strong>AI Agents</strong> that answer, decide and act</li>
+        <li><strong>Workflow Automation</strong> across the tools you already use</li>
+        <li><strong>Web App Development</strong>, from SaaS platforms to internal tools</li>
+      </ul>
+    </div>
+
+    <div class="s-block">
+      <div class="s-title">Languages</div>
+      <div class="lang">
+        <span>English</span><span>Fluent</span>
+        <span>French</span><span>Conversational</span>
+        <span>German</span><span>Basic</span>
+        <span>Spanish</span><span>Basic</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <main class="main">
+    <div class="head">
+      <img src="../public/images/brand/logo.svg" alt="">
+      <div>
+        <div class="name">Samuel Ajewole</div>
+      </div>
+    </div>
+    <div class="role">AI Automation Engineer</div>
+    <div class="sub">AI Agents &nbsp;·&nbsp; Workflow Automation &nbsp;·&nbsp; Web App Development</div>
+
+    <div class="h"><span class="n">01</span>Profile</div>
+    <p class="lead">
+      I build <strong>AI agents, automated workflows and custom web apps</strong> for businesses that are tired of
+      doing the same work by hand every week. My systems run quoting, lead outreach, customer support, content publishing
+      and deal screening on their own. Every build is tested on real data and
+      handed over with plain-language documentation, so the client's team owns it.
+    </p>
+    <div class="stats">
+      <div class="stat"><b>18</b><span>shipped projects, shown on my portfolio</span></div>
+      <div class="stat"><b>14</b><span>AI agents working together in one shipped system</span></div>
+      <div class="stat"><b>5&#9733;</b><span>client reviews on Fiverr</span></div>
+    </div>
+
+    <div class="h"><span class="n">02</span>Experience</div>
+
+    <div class="job">
+      <span class="dot"></span>
+      <div>
+        <div class="job-top"><h3>AI Automation Engineer &amp; App Developer</h3><span class="when">2025 – PRESENT</span></div>
+        <div class="where">Fiverr · Remote, international clients</div>
+        <ul>
+          <li>Built <strong>VALRTINO</strong>, a private web app where 14 AI agents research products, score them, prepare
+              Shopify drafts and ad creatives, track profit and handle customers, with nothing published or spent
+              without the owner's approval.</li>
+          <li>Built an <strong>AI quoting and estimating system</strong> for a multi-trade home services business: contractors
+              send site photos to a Discord chatbot and the quote is priced and created in Jobber, across 14+ live workflows.</li>
+          <li>Deliver AI agent systems, n8n and Make automations, and web and mobile apps, rated 5 stars by clients.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <span class="dot"></span>
+      <div>
+        <div class="job-top"><h3>Independent AI Automation Engineer</h3><span class="when">PRESENT</span></div>
+        <div class="where">Self-employed (previously trading as Workroom Digital) · Remote</div>
+        <ul>
+          <li>Build documented, hand-over-ready automations for small businesses, with fixed-scope plans and clear delivery steps.</li>
+          <li>Built a posting automation that takes a TikTok link, removes the watermark through Apify and schedules the video as an Instagram Reel.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <span class="dot"></span>
+      <div>
+        <div class="job-top"><h3>Browser Automation Developer</h3><span class="when">2025</span></div>
+        <div class="where">Freelance · Remote</div>
+        <ul>
+          <li>Built a booking automation for 11+ users of the Swedish bokadirekt admin portal: when a customer books on a
+              landing page, the booking is created in the user's portal automatically, removing manual entry.</li>
+        </ul>
+        <div class="tools-line"><b>Tools:</b> n8n, Playwright, Node.js</div>
+      </div>
+    </div>
+
+    <div class="job">
+      <span class="dot"></span>
+      <div>
+        <div class="job-top"><h3>Social Media Automation System</h3><span class="when">2024</span></div>
+        <div class="where">Independent AI system for a content creator</div>
+        <ul>
+          <li>Built a fully autonomous pipeline: idea sourcing, scripts, prompts and scenes, image and video generation, and auto-posting to 8+ platforms.</li>
+          <li>Added analytics on posted and competitor videos to surface trending ideas, plus reports on what works.</li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+</section>
+
+<!-- ======================= PAGE 2 ======================= -->
+<section class="page">
+  <aside class="side">
+    <div class="s-block" style="margin-top:0">
+      <div class="s-title">Tools</div>
+      <div class="chips">
+        <span class="chip">n8n</span><span class="chip">Make</span><span class="chip">Zapier</span>
+        <span class="chip">OpenAI</span><span class="chip">Claude</span><span class="chip">Gemini</span>
+        <span class="chip">LangChain</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span>
+        <span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span>
+        <span class="chip">Node.js</span><span class="chip">Playwright</span><span class="chip">Apify</span>
+        <span class="chip">Shopify</span><span class="chip">HubSpot</span><span class="chip">Jobber</span>
+        <span class="chip">Google Workspace</span><span class="chip">Slack</span><span class="chip">Telegram</span>
+        <span class="chip">Docker</span><span class="chip">Lovable</span>
+      </div>
+    </div>
+
+    <div class="s-block">
+      <div class="s-title">Skills</div>
+      <div class="chips">
+        <span class="chip">AI agent systems</span><span class="chip">Multi-agent design</span>
+        <span class="chip">Workflow automation</span><span class="chip">Browser automation</span>
+        <span class="chip">RAG &amp; knowledge bases</span><span class="chip">Prompt engineering</span>
+        <span class="chip">API integrations</span><span class="chip">Web scraping</span>
+        <span class="chip">CRM &amp; lead workflows</span><span class="chip">Full-stack web apps</span>
+        <span class="chip">Data cleanup &amp; reporting</span><span class="chip">Technical writing</span>
+      </div>
+    </div>
+    <div class="s-block">
+      <div class="s-title">Education</div>
+      <p class="small"><strong>B.Tech, Meteorology &amp; Climate Science</strong><br>
+        Federal University of Technology Akure (FUTA), Nigeria<br>
+        <span style="color:rgba(255,255,255,.55)">2016 – 2025</span></p>
+    </div>
+
+    <div class="s-block">
+      <div class="s-title">Client reviews</div>
+      <div class="stars">★★★★★</div>
+      <p class="small" style="margin-top:1.5mm">Every published review is 5 stars. Read them on my portfolio and Fiverr profile.</p>
+    </div>
+
+  </aside>
+
+  <main class="main">
+    <div class="h" style="margin-top:0"><span class="n">02</span>Experience <span style="color:var(--muted);font-weight:600;font-size:9pt">(continued)</span></div>
+    <div class="job">
+      <span class="dot"></span>
+      <div>
+        <div class="job-top"><h3>Earlier &amp; alongside</h3><span class="when">2025</span></div>
+        <ul>
+          <li>AI video editing and production for YouTubers (Upwork), and social media management with AI UGC videos for a cream-producing company.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="h"><span class="n">03</span>Selected projects</div>
+    <div class="projects">
+      <div class="proj"><span class="pill">Web App</span>
+        <h4>HighStreet: AI Social Media SaaS</h4>
+        <p>Takes social media from idea to published post to performance report: AI content generation, a content calendar, scheduling, analytics and an admin panel.</p>
+        <div class="t">Full-stack SaaS · AI content · Scheduling · Analytics</div></div>
+
+      <div class="proj"><span class="pill">Web App</span>
+        <h4>Bail Bonz Gateway: Multi-Agency SaaS</h4>
+        <p>Replaces paper files and manual follow-up with agency dashboards, role-based access, a defendant mobile app with geolocation check-ins, payments and messaging.</p>
+        <div class="t">Full-stack SaaS · Mobile app · Payments · Audit logs</div></div>
+
+      <div class="proj"><span class="pill">AI Agent</span>
+        <h4>RAG-Based AI Chatbot for E-commerce</h4>
+        <p>Answers customer emails from the company's own knowledge base, covering products, pricing, refunds, returns and shipping, instead of generic AI replies.</p>
+        <div class="t">n8n · OpenAI embeddings · Supabase vector store · Gmail</div></div>
+
+      <div class="proj"><span class="pill">AI Agent</span>
+        <h4>Telegram Multi-Tool AI Agent</h4>
+        <p>Takes text or voice messages and uses specialist sub-agents for email, calendar and research, plus a contact database, before replying in the chat.</p>
+        <div class="t">n8n · Telegram · Gemini · Gmail · Google Calendar</div></div>
+
+      <div class="proj"><span class="pill">Automation</span>
+        <h4>Copart &amp; eBay Vehicle Deal Finder</h4>
+        <p>Cross-references live Copart auction listings with active eBay market comps and calculates acquisition cost, market value and profit margin for every vehicle.</p>
+        <div class="t">n8n · JavaScript · Copart API · eBay Browse API</div></div>
+
+      <div class="proj"><span class="pill">Automation</span>
+        <h4>AI Job Scraper &amp; ATS Resume Tailor</h4>
+        <p>Scrapes new openings from LinkedIn and Indeed, scores each against a target profile and writes an ATS-optimized resume for every strong match.</p>
+        <div class="t">n8n · Apify · LangChain · OpenAI · Google Docs</div></div>
+
+      <div class="proj"><span class="pill">AI Agent</span>
+        <h4>AI Lead Outreach &amp; Follow-Up</h4>
+        <p>Works out each lead's outreach stage, writes personalized first-touch and follow-up emails, sends them through Gmail and logs every action to Google Sheets.</p>
+        <div class="t">Google Sheets · Gmail · AI email generation</div></div>
+
+      <div class="proj"><span class="pill">AI Agent</span>
+        <h4>AI Investment Deal Screening</h4>
+        <p>Collects deals from email and web forms, extracts the key details, scores each one against investment criteria and alerts the team only about qualified deals.</p>
+        <div class="t">Email &amp; forms · Google Sheets · Telegram</div></div>
+
+    </div>
+
+    <div class="cta">
+      <div>
+        <h4>See all 18 projects on my portfolio.</h4>
+        <p>Screenshots, workflow details and full case-study PDFs.</p>
+        <div class="links">samuelajewole.pages.dev</div>
+      </div>
+      <a class="btn" href="https://calendly.com/ajewoletosin359/30min">Book a 30-min call</a>
+    </div>
+  </main>
+</section>
+
+</body>
+</html>
